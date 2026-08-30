@@ -42,6 +42,7 @@ import {
   Users,
   DollarSign,
   Star,
+  Award,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { v4 as uuid } from "uuid";
@@ -57,6 +58,8 @@ const resumeSteps: WizardStep[] = [
   { id: "education",  label: "Education",  icon: <GraduationCap className="w-4 h-4" /> },
   { id: "skills",     label: "Skills",     icon: <Wrench      className="w-4 h-4" /> },
   { id: "projects",   label: "Projects",   icon: <FolderOpen  className="w-4 h-4" /> },
+  { id: "certifications", label: "Certifications", icon: <Award className="w-4 h-4" /> },
+  { id: "languages",  label: "Languages",  icon: <Globe       className="w-4 h-4" /> },
   { id: "finalize",   label: "Finalize",   icon: <CheckCircle className="w-4 h-4" /> },
   { id: "export",     label: "Export",     icon: <Download    className="w-4 h-4" /> },
 ];
@@ -408,6 +411,38 @@ function ProjectsForm({ data, onChange }: { data: ResumeData; onChange: (data: R
         </Card>
       ))}
       <Button onClick={addProject} variant="outline" className="w-full gap-2" data-testid="button-add-project"><Plus className="w-4 h-4" /> Add Project</Button>
+    </div>
+  );
+}
+
+function CertificationsForm({ data, onChange }: { data: ResumeData; onChange: (data: ResumeData) => void }) {
+  const add = () => onChange({ ...data, certifications: [...data.certifications, { id: uuid(), name: "", issuer: "", issueDate: "", expirationDate: "", credentialLink: "" }] });
+  const update = (index: number, field: string, value: any) => {
+    const updated = [...data.certifications];
+    updated[index] = { ...updated[index], [field]: value };
+    onChange({ ...data, certifications: updated });
+  };
+  const remove = (index: number) => onChange({ ...data, certifications: data.certifications.filter((_, i) => i !== index) });
+  return (
+    <div className="space-y-6">
+      {data.certifications.map((cert, index) => (
+        <Card key={cert.id} className="p-4">
+          <div className="flex justify-between items-start mb-4">
+            <h3 className="font-medium text-slate-800">Certification {index + 1}</h3>
+            <Button variant="ghost" size="icon" onClick={() => remove(index)} className="text-destructive" data-testid={`button-remove-cert-${index}`}><Trash2 className="w-4 h-4" /></Button>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div><Label>Certification Name</Label><Input value={cert.name} onChange={(e) => update(index, "name", e.target.value)} placeholder="AWS Solutions Architect" className="mt-1" data-testid={`input-cert-name-${index}`} /></div>
+            <div><Label>Issuing Organization</Label><Input value={cert.issuer} onChange={(e) => update(index, "issuer", e.target.value)} placeholder="Amazon Web Services" className="mt-1" data-testid={`input-cert-issuer-${index}`} /></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4 mt-4">
+            <div><Label>Issue Date</Label><Input type="month" value={cert.issueDate} onChange={(e) => update(index, "issueDate", e.target.value)} className="mt-1" data-testid={`input-cert-issued-${index}`} /></div>
+            <div><Label>Expiration Date (Optional)</Label><Input type="month" value={cert.expirationDate} onChange={(e) => update(index, "expirationDate", e.target.value)} className="mt-1" data-testid={`input-cert-expires-${index}`} /></div>
+          </div>
+          <div className="mt-4"><Label>Credential URL (Optional)</Label><Input value={cert.credentialLink} onChange={(e) => update(index, "credentialLink", e.target.value)} placeholder="credly.com/badges/..." className="mt-1" data-testid={`input-cert-link-${index}`} /></div>
+        </Card>
+      ))}
+      <Button onClick={add} variant="outline" className="w-full gap-2" data-testid="button-add-cert"><Plus className="w-4 h-4" /> Add Certification</Button>
     </div>
   );
 }
@@ -997,6 +1032,7 @@ export default function BuilderPage() {
       case "education":     return <EducationForm data={resumeData} onChange={handleDataChange} />;
       case "skills":        return <SkillsForm data={resumeData} onChange={handleDataChange} />;
       case "projects":      return <ProjectsForm data={resumeData} onChange={handleDataChange} />;
+      case "certifications": return <CertificationsForm data={resumeData} onChange={handleDataChange} />;
       case "research":      return <ResearchForm data={resumeData} onChange={handleDataChange} />;
       case "teaching":      return <TeachingForm data={resumeData} onChange={handleDataChange} />;
       case "publications":  return <PublicationsForm data={resumeData} onChange={handleDataChange} />;

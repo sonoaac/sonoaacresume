@@ -339,22 +339,22 @@ function NumberedSections({ data }: { data: ResumeData }) {
 
 // ── 4. MINIMAL SPACIOUS — Hairline dividers, maximum whitespace ─────────────────
 function MinimalSpacious({ data }: { data: ResumeData }) {
-  const a = "#6b7280"; const isCV = data.documentType === "cv";
+  const a = "#1f2937"; const isCV = data.documentType === "cv";
   const SH: SHComp = ({ title }) => (
     <div className="flex items-center gap-3 mb-3">
-      <span className="uppercase tracking-widest font-medium shrink-0" style={{ color: "#9ca3af", fontSize: "8px" }}>{title}</span>
-      <div className="flex-1 h-px" style={{ background: "#e5e7eb" }} />
+      <span className="uppercase tracking-widest font-semibold shrink-0" style={{ color: "#374151", fontSize: "8px" }}>{title}</span>
+      <div className="flex-1 h-px" style={{ background: "#d1d5db" }} />
     </div>
   );
   return (
     <div className="bg-white px-10 py-8 min-h-full" style={{ fontFamily: "Inter, sans-serif", fontSize: "10px" }}>
       <div className="mb-8">
-        <h1 className="font-light tracking-tight" style={{ color: "#1f2937", fontSize: "28px", letterSpacing: "-0.4px" }}>{data.profile.fullName || "Your Name"}</h1>
-        {data.profile.professionalTitle && <p className="font-light text-slate-400 mt-0.5" style={{ fontSize: "12px" }}>{data.profile.professionalTitle}</p>}
-        <div className="h-px my-4" style={{ background: "#f3f4f6" }} />
-        {cnt(data).length > 0 && <p className="text-slate-300 tracking-wide" style={{ fontSize: "9px" }}>{cnt(data).join("   ·   ")}</p>}
+        <h1 className="font-normal tracking-tight" style={{ color: "#0a0a0a", fontSize: "28px", letterSpacing: "-0.4px" }}>{data.profile.fullName || "Your Name"}</h1>
+        {data.profile.professionalTitle && <p className="font-light mt-0.5" style={{ color: "#4b5563", fontSize: "12px" }}>{data.profile.professionalTitle}</p>}
+        <div className="h-px my-4" style={{ background: "#e5e7eb" }} />
+        {cnt(data).length > 0 && <p className="tracking-wide" style={{ color: "#4b5563", fontSize: "9px" }}>{cnt(data).join("   ·   ")}</p>}
       </div>
-      <Body data={data} isCV={isCV} SH={SH} accent={a} body="#374151" muted="#9ca3af" bullet="–" skillStyle="inline" />
+      <Body data={data} isCV={isCV} SH={SH} accent={a} body="#0f172a" muted="#475569" bullet="–" skillStyle="inline" />
     </div>
   );
 }
